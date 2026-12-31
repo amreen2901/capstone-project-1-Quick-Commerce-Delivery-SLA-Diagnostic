@@ -3,8 +3,7 @@
 ## A1. Clean the Data
 
 ### Reconciliation Output (`python3 clean.py`)
-```text
-=== A1: DATA CLEANING RECONCILIATION ===
+```=== A1: DATA CLEANING RECONCILIATION ===
                  Step / Metric  Count
                       Raw rows  20702
   Exact duplicate rows removed    240
@@ -37,8 +36,7 @@ Test records removed (test_01)     30
 | **Source** | `orders_clean.csv` (reconciled from `orders_raw.csv` joined with `dark_stores.csv`). |
 
 ### Boundary Comparison (`<= 10.0` vs. `< 10.0`)
-```text
-=== A2: KPI BOUNDARY CHECK ===
+```=== A2: KPI BOUNDARY CHECK ===
 Delivered orders (total):        19772
 Orders at exactly 10.0 minutes:  173
 On-time orders (<= 10.0 min):    16659 -> 84.26%
@@ -52,8 +50,7 @@ On-time orders (< 10.0 min):     16486 -> 83.38%
 ## A3. Baseline in SQL
 
 ### Pasted SQL & Pandas Output
-```text
-=== A3: SQL BASELINE ===
+```=== A3: SQL BASELINE ===
 delivered_orders  on_time_orders  compliance_pct
            19772           16659           84.26
 
@@ -98,8 +95,7 @@ Both SQLite (`sql/a3_baseline.sql`) and pandas (`analysis.py`) agree to the hund
 
 ## B1. By Time of Day (SQL)
 
-```text
-=== B1: COMPLIANCE BY DAY-PART (SQL) ===
+```=== B1: COMPLIANCE BY DAY-PART (SQL) ===
          day_part  orders  late_orders  compliance_pct
   Morning (07-10)    3509          274           92.19
    Midday (11-14)    3253          240           92.62
@@ -113,8 +109,7 @@ Four day-parts exceed the 90.00% target (92.19%–92.89%), whereas **Evening (19
 
 ## B2. By Dark-Store Cluster (SQL)
 
-```text
-=== B2: COMPLIANCE BY CLUSTER (SQL) ===
+```=== B2: COMPLIANCE BY CLUSTER (SQL) ===
      city      cluster  orders  late_orders  compliance_pct  worst_rank
 Bengaluru   Whitefield    2478          633           74.46           1
 Bengaluru  Koramangala    2464          288           88.31           2
@@ -131,8 +126,7 @@ Bengaluru   HSR Layout    2483          285           88.53           4
 
 ## B3. By Category (Pandas)
 
-```text
-=== B3: COMPLIANCE BY CATEGORY (PANDAS) ===
+```=== B3: COMPLIANCE BY CATEGORY (PANDAS) ===
                  category  orders  late_orders  compliance_pct
       Fruits & Vegetables    3874          772           80.07
        Ice Cream & Frozen    2387          404           83.07
@@ -158,8 +152,7 @@ The **Fruits & Vegetables** weakness survives in **Mumbai** across both Evening 
 
 ## B4. Top 3 Bottleneck Patterns
 
-```text
-=== B4: TOP 3 BOTTLENECK PATTERNS ===
+```=== B4: TOP 3 BOTTLENECK PATTERNS ===
          Family                      Segment  Orders  Compliance (%)  Excess Late Orders
        Day-Part              Evening (19-21)    7387           70.26              1034.0
 ₹₹
@@ -178,8 +171,7 @@ The **Fruits & Vegetables** weakness survives in **Mumbai** across both Evening 
 
 ## B5. Evidence Check
 
-```text
-=== B5: EVIDENCE CHECK (95% CONFIDENCE INTERVALS) ===
+```=== B5: EVIDENCE CHECK (95% CONFIDENCE INTERVALS) ===
                          Comparison  Seg Mean  Comp Mean  Gap (min)    SE          95% CI Includes 0?
         Evening vs. Other Day-Parts      8.98       6.90       2.08 0.039 [+2.00, +2.15]          No
       Whitefield vs. Other Clusters      8.85       7.51       1.34 0.055 [+1.23, +1.45]          No
@@ -221,12 +213,10 @@ D2. Audit of the AI Draft
 7	"Late deliveries are caused by a shortage of riders."	Cause unknown—the dataset contains no rider supply, staffing, or fleet columns to support this claim.	list(pd.read_csv('orders_clean.csv').columns) (no rider/staffing column exists)	Unsupported Causal Claim
 8	"Delays are skyrocketing everywhere, so the worst cluster should be closed."	Delays are not everywhere—four day-parts exceed 92% compliance, and 3 Bengaluru clusters sit at 88.3%–88.5%; closing Whitefield (2,478 orders) is an extreme, unsubstantiated operational leap.	delivered.groupby('day_part')['on_time'].mean() (Morning 92.19%, Midday 92.62%, Afternoon 92.83%, Night 92.89%)	Overgeneralization & Prescriptive Leap
 
-D2. Audit of the AI DraftExport to Sheets
 
 D3. Reusable Pipeline
 
 Executed via python3 pipeline.py:
-text
 === A1 RECONCILIATION ===
                         Metric  Count
                       Raw rows  20702
@@ -245,7 +235,6 @@ Bengaluru              9825            8343           84.92
    Mumbai              9947            8316           83.60
 
 Worst Cluster: Whitefield (Bengaluru) — 74.46% compliance (1845/2478)
-Use code with caution.
 
 E1. Decision Memo
 
@@ -269,7 +258,6 @@ Rank	Bottleneck Segment	Delivered Orders	SLA Compliance	Benchmark Compliance	Exc
 2	Whitefield (Bengaluru)	2,478	74.46%	88.45% (Other 7 clusters)	+242.9	+1.34 min ([+1.23, +1.45])
 3	Mumbai × Fruits & Vegetables	1,968	74.34%	85.89% (Other Mumbai categories)	+195.1	+1.33 min ([+1.20, +1.45])
 
-EvidenceExport to Sheets
 
 Recommendation
 
@@ -299,7 +287,6 @@ E3. Extension (X1: Distance Analysis)
 
 Pasted Output (sql/e3_distance.sql)
 
-text
 === E3 (X1): DISTANCE BUCKET ANALYSIS ===
                scope distance_bucket  delivered_orders  on_time_orders  compliance_pct
        All Delivered   1.0 to 1.5 km              5545            4548           82.02
@@ -308,7 +295,6 @@ text
 Excluding Whitefield   1.0 to 1.5 km              4822            3933           81.56
 Excluding Whitefield    Over 1.5 km               2449            1752           71.54
 Excluding Whitefield    Under 1.0 km             10023            9129           91.08
-Use code with caution.
 
 Conclusion
 
@@ -321,7 +307,6 @@ Tool	Task	Prompt Summary	What It Got Wrong	What You Changed
 Google Gemini	Project structure & B4/B5 pandas code	Requested pandas implementations for excess late orders and 95% CIs across segments.	Suggested using TOTAL() in Tableau Top-N filter formulas, which fails in Tableau Top-N sets.	Replaced TOTAL() with {FIXED : AVG(...)} and verified all outputs in Python.
 Google Gemini	Part C dashboard spec & Part E drafts	Asked to format dashboard_spec.md and check word counts for E1/E2 memos.	Included an unlabelled causal phrase ("due to longer delivery distances") in C2 annotation.	Added explicit "Hypothesis:" label and cross-checked every metric against terminal output.
 
-E4. AI-Use LogExport to Sheets
 
 Validation Note
 
