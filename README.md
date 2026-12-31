@@ -152,10 +152,13 @@ The **Fruits & Vegetables** weakness survives in **Mumbai** across both Evening 
 
 ## B4. Top 3 Bottleneck Patterns
 
-```=== B4: TOP 3 BOTTLENECK PATTERNS ===
+```text
+=== B4: TOP 3 BOTTLENECK PATTERNS ===
          Family                      Segment  Orders  Compliance (%)  Excess Late Orders
        Day-Part              Evening (19-21)    7387           70.26              1034.0
-₹₹
+        Cluster                   Whitefield    2478           74.46               242.9
+City x Category Mumbai - Fruits & Vegetables    1968           74.34               195.1
+```
 
 1. **Rank 1 — Evening (19–21) [Day-Part]:** `7,387` delivered orders, `70.26%` compliance, **`+1,034.0` excess late orders**.
    * **Pattern:** Delivery compliance plunges nearly 20 percentage points below target during the 19:00–21:59 dinner/post-work window, generating over four times the excess delays of any other single dimension.
